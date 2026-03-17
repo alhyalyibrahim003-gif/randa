@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html dir="rtl" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-lang="loginTitle">تسجيل الدخول</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <button class="lang-switcher" id="langSwitcher">🇬🇧 English</button>
+    <div class="auth-screen">
+        <div class="auth-card">
+            <h2 data-lang="welcome">📱 مرحباً بك</h2>
+            
+            <div class="auth-tabs" id="tabsContainer">
+                <button id="tabSignup" class="auth-tab active" data-lang="signupTab">إنشاء حساب</button>
+                <button id="tabLogin" class="auth-tab" data-lang="loginTab">تسجيل دخول</button>
+            </div>
+
+            <!-- نموذج إنشاء حساب -->
+            <div id="signupForm" class="auth-form">
+                <input type="text" id="signupName" data-lang-placeholder="namePlaceholder" placeholder="الاسم (حد أقصى 8 أحرف)" maxlength="8">
+                <input type="number" id="signupAge" data-lang-placeholder="agePlaceholder" placeholder="العمر" min="1" max="120">
+                <input type="email" id="signupEmail" data-lang-placeholder="emailPlaceholder" placeholder="البريد الإلكتروني">
+                <input type="password" id="signupPass" data-lang-placeholder="passPlaceholder" placeholder="كلمة المرور (8 أحرف على الأقل)">
+                <input type="password" id="signupConfirm" data-lang-placeholder="confirmPlaceholder" placeholder="تأكيد كلمة المرور">
+                <button id="signupBtn" class="auth-btn" data-lang="signupBtn">تسجيل</button>
+                <div class="error" id="signupError"></div>
+            </div>
+
+            <!-- نموذج تسجيل دخول -->
+            <div id="loginForm" class="auth-form hidden">
+                <input type="email" id="loginEmail" data-lang-placeholder="emailPlaceholder" placeholder="البريد الإلكتروني">
+                <input type="password" id="loginPass" data-lang-placeholder="passPlaceholder" placeholder="كلمة المرور">
+                <button id="loginBtn" class="auth-btn" data-lang="loginBtn">دخول</button>
+                <div class="error" id="loginError"></div>
+            </div>
+
+            <!-- قسم إدخال رمز التحقق -->
+            <div id="verifySection" class="auth-form hidden">
+                <p data-lang="verifyMsg">تم إرسال رمز التحقق إلى بريدك الإلكتروني</p>
+                <input type="text" id="verifyCode" data-lang-placeholder="codePlaceholder" placeholder="أدخل الرمز (6 أرقام)" maxlength="6" inputmode="numeric">
+                <button id="verifyBtn" class="auth-btn" data-lang="verifyBtn">تأكيد</button>
+                <div class="error" id="verifyError"></div>
+            </div>
+        </div>
+    </div>
+    <script src="login.js"></script>
+</body>
+</html>

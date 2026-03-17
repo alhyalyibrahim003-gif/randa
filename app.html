@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html dir="rtl" id="htmlTag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-lang="appTitle">دردشة فيديو</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="video-section">
+            <video id="remote" autoplay playsinline></video>
+            <video id="local" autoplay muted playsinline></video>
+            
+            <div class="controls-overlay">
+                <select id="resolution" class="control-item">
+                    <option value="144">144p</option>
+                    <option value="240">240p</option>
+                    <option value="360">360p</option>
+                    <option value="480" selected>480p</option>
+                    <option value="720">720p</option>
+                    <option value="1080">1080p</option>
+                </select>
+                <button id="flip" class="control-item control-icon">🔄</button>
+                <button id="muteBtn" class="control-item control-icon">🔊</button>
+                <!-- زر إنهاء المكالمة (يظهر فقط أثناء المكالمة) -->
+                <button id="endCallBtn" class="control-item control-icon end-call hidden">🔴</button>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="profile-card">
+                <span class="profile-name" id="displayName"></span>
+                <span class="profile-age" id="displayAge"></span>
+                <button id="logout" data-lang="logout">تسجيل خروج</button>
+            </div>
+
+            <div class="online-card">
+                <div class="card-title" data-lang="onlineTitle">المتصلون الآن</div>
+                <div id="onlineList"></div>
+            </div>
+
+            <div class="id-badge" id="idBadge">🆔 <span id="myId">جاري التحميل...</span></div>
+
+            <div class="chat-card">
+                <div id="messages"></div>
+                <div class="chat-input-area">
+                    <button id="emojiBtn">😀</button>
+                    <input type="text" id="chatInput" data-lang-placeholder="chatPlaceholder" placeholder="رسالة...">
+                    <button id="sendBtn" data-lang="send">إرسال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مربع حوار تأكيد تسجيل الخروج -->
+    <div id="logoutDialog" class="dialog hidden">
+        <div class="dialog-content">
+            <p data-lang="logoutConfirm">هل أنت متأكد من تسجيل الخروج؟</p>
+            <div class="dialog-buttons">
+                <button id="confirmLogout" class="dialog-btn confirm" data-lang="yes">نعم</button>
+                <button id="cancelLogout" class="dialog-btn cancel" data-lang="no">لا</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مربع حوار تعليق الحساب -->
+    <div id="suspendedDialog" class="dialog hidden">
+        <div class="dialog-content">
+            <p data-lang="suspendedMsg">تم تعليق حسابك. يرجى التواصل مع الدعم.</p>
+            <div class="dialog-buttons">
+                <button id="suspendedOkBtn" class="dialog-btn confirm" data-lang="ok">حسناً</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="emojiPicker" class="hidden">
+        <span class="emoji">😂</span>
+        <span class="emoji">❤️</span>
+        <span class="emoji">👍</span>
+        <span class="emoji">🔥</span>
+        <span class="emoji">👋</span>
+        <span class="emoji">😍</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
